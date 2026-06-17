@@ -1,0 +1,276 @@
+.character-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.character-container {
+  position: relative;
+  width: 350px;
+  height: 400px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.character-bg {
+  position: absolute;
+  width: 100%;
+  height: auto;
+  background: #D32F2F;
+  opacity: 0.1;
+}
+
+.character-placeholder {
+  font-size: 8rem;
+  color: #31eb54;
+  z-index: 1;
+}
+
+.welcome-message {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.85));
+  backdrop-filter: blur(10px);
+  padding: 1.75rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  height: 170px;
+  margin-top: -20px;
+}
+
+.welcome-message h2 {
+  color: #4a31eb;
+  font-size: 1.75rem;
+  margin-bottom: -2rem;
+  font-weight: 700;
+}
+
+.welcome-message p {
+  color: #4A5568;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.faq-section {
+  width: 100%;
+  max-width: 600px;
+  margin-top: -10px;
+  padding: 15px;
+  background: linear-gradient(135deg, #D32F2F, #e97d7d);
+  border-radius: 16px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.faq-section:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.1);
+}
+
+.faq-section h3 {
+  text-align: center;
+  color: #ffffff;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  position: relative;
+  padding: 0; /* Corregido padding negativo anterior */
+}
+
+.faq-section h3::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 2px;
+  margin: 8px auto 0;
+}
+
+/* Base de la grilla en Desktop */
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Contenedor del acordeón (Oculto en Desktop por defecto) */
+.faq-accordion-item {
+  display: contents; /* Permite que los hijos hereden la grilla en desktop */
+}
+
+/* Estilo por defecto de las preguntas (botones) */
+.faq-question {
+  height: auto;
+  min-height: 50px;
+  background: white;
+  border: none;
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 0.85rem;
+  color: #2d3748;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  width: 100%;
+}
+
+.faq-question::before {
+  content: "💬";
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+/* Ocultar el contenido de la respuesta en Desktop si usas estructura de bloques */
+.faq-answer {
+  display: none; 
+}
+
+.faq-question:hover {
+  background: #316feb;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.faq-question:hover::before {
+  transform: scale(1.1);
+}
+
+.faq-question:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE: Menú Desplegable (Max 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .character-section {
+    display: flex; /* Aseguramos que se vea */
+    padding: 1rem;
+  }
+
+  .faq-section {
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    height: auto;
+  }
+
+  /* Cambiamos la grilla a una lista vertical */
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  /* Convertimos cada bloque en un contenedor colapsable */
+  .faq-accordion-item {
+    display: block;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 8px;
+  }
+
+  /* La pregunta ahora actúa como la cabecera del desplegable */
+  .faq-question {
+    height: auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 0; /* Se integra con el contenedor del acordeón */
+    box-shadow: none;
+    position: relative;
+  }
+
+  /* Reemplazamos el emoji por una flecha de despliegue a la derecha */
+  .faq-question::before {
+    content: "▼";
+    font-size: 0.8rem;
+    order: 2; /* Pasa al final del texto */
+    margin-left: auto;
+    transition: transform 0.3s ease;
+  }
+
+  /* Si el elemento está abierto (usando la clase .open o la etiqueta HTML5 <details open>) */
+  .faq-accordion-item.open .faq-question::before,
+  details[open] .faq-question::before {
+    transform: rotate(180deg);
+  }
+
+  /* Estilo del panel que se despliega (la respuesta) */
+  .faq-answer {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+    background: white;
+    color: #4a5568;
+    font-size: 0.85rem;
+    padding: 0 18px;
+  }
+
+  /* Cuando el menú se despliega, le damos altura y padding */
+  .faq-accordion-item.open .faq-answer,
+  details[open] .faq-answer {
+    max-height: 200px; /* Ajusta según el tamaño de tus textos */
+    padding: 12px 18px;
+    border-top: 1px solid #edf2f7;
+  }
+}
+
+/* RESPONSIVE: Celulares (Max 768px) */
+@media (max-width: 768px) {
+  .character-section { 
+    gap: 1.5rem; 
+    padding: 1rem 0; 
+    width: 100%;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .faq-section { 
+    padding: 15px; 
+    margin: 0 auto; 
+    width: 92% !important; /* Forzamos el ancho relativo para centrado */
+    max-width: 450px;
+  }
+  
+  .faq-grid {
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .faq-question { 
+    padding: 12px; 
+    font-size: 0.9rem; 
+    width: 100%;
+  }
+
+  .welcome-message { 
+    padding: 1.5rem; 
+    height: auto; 
+    margin: 0 auto; 
+    width: 92%; 
+    text-align: center;
+  }
+
+  .welcome-message h2 { 
+    font-size: 1.4rem; 
+    margin-bottom: 2rem; 
+    line-height: 1.2;
+  }
+}

@@ -1,0 +1,161 @@
+header {
+  width: 100% !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  left: 0;
+  right: 0;
+  background: #D32F2F;
+  backdrop-filter: blur(12px);
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  border-bottom: 3px solid rgba(72, 187, 120, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #ff7a00 0%, #ffb347 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 15px rgba(255, 122, 0, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.logo:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 122, 0, 0.5);
+}
+
+.logo-image {
+  width: 90%;
+  height: 90%;
+  object-fit: contain;
+}
+
+.header-text h1 {
+  font-size: 1.6rem;
+  color: #ffffff;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.5px;
+}
+
+.header-text p {
+  font-size: 0.9rem;
+  color: #cbd5e0;
+  font-weight: 500;
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(72, 187, 120, 0.1);
+  padding: 0.4rem 0.8rem;
+  border-radius: 30px;
+  box-shadow: 0 2px 8px rgba(72, 187, 120, 0.2);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: blink 2s infinite;
+}
+
+.status-indicator span {
+  font-size: 0.875rem;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0.4; }
+}
+
+/*RESPONSIVE: Tablets y Celulares Grandes (Max 768px) */
+@media (max-width: 768px) {
+  header {
+    padding: 1rem 1.5rem; /* Reducimos un poco el espaciado lateral */
+  }
+
+  .header-content {
+    /* Mantenemos el flex horizontal pero permitimos que baje si falta espacio */
+    flex-wrap: wrap; 
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header-text h1 {
+    font-size: 1.35rem; /* Ajuste sutil de tamaño */
+  }
+
+  .header-text p {
+    font-size: 0.85rem;
+  }
+
+  .logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px; /* Proporcional al nuevo tamaño */
+  }
+}
+
+/* RESPONSIVE: Celulares Medianos y Pequeños (Max 480px)*/
+@media (max-width: 480px) {
+  header {
+    padding: 0.8rem 1rem; /* Más compacto para pantallas pequeñas */
+  }
+
+  .header-content {
+    /* Aquí sí obligamos a que se estructure en columna */
+    flex-direction: column;
+    align-items: center; /* Centramos los elementos para mejorar la estética móvil */
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  .logo-section {
+    flex-direction: column; /* El logo queda arriba del texto */
+    gap: 0.5rem;
+  }
+
+  .header-text h1 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+  }
+
+  .header-text p {
+    font-size: 0.8rem;
+  }
+
+  .status-indicator {
+    align-self: center; /* Centramos el indicador "En línea" en celulares */
+    width: max-content;
+    padding: 0.3rem 0.7rem;
+  }
+}

@@ -1,0 +1,148 @@
+/* Fondo principal animado con estilo UNIPAMPLONA */
+.unipamplona-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.95);
+  background-size: 400% 400%;
+  animation: gradientMove 15s ease infinite;
+  overflow: hidden;
+}
+
+/* Capa de patrones sutiles tipo "ondas" */
+.unipamplona-background::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.15), transparent 70%),
+              radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1), transparent 70%);
+  animation: waveFlow 25s linear infinite;
+  opacity: 0.4;
+}
+
+/* Patrón de cuadrados translúcidos en la parte inferior */
+.unipamplona-background::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 180px;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.1) 0px,
+    rgba(255, 255, 255, 0.1) 50px,
+    rgba(255, 255, 255, 0.2) 50px,
+    rgba(255, 255, 255, 0.2) 100px
+  );
+  backdrop-filter: blur(4px);
+  opacity: 0.3;
+  border-top: 2px solid rgba(255,255,255,0.2);
+}
+
+/* Animaciones */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes waveFlow {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-25%, 10%); }
+  100% { transform: translate(-50%, 0); }
+}
+
+/* ==========================================================================
+   DESKTOP: Contenedor Principal
+   ========================================================================== */
+.main-container {
+  display: flex;
+  width: 95%;
+  max-width: 1400px;
+  height: 75vh;
+  margin: 40px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.left-section {
+  flex: 0 0 45%;
+  background: linear-gradient(180deg, #eaf4ff 0%, #ffffff 100%);
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid #ddd;
+  overflow-y: auto;
+}
+
+.right-section {
+  flex: 0 0 55%;
+  height: 100%;
+  position: relative;
+  overflow: hidden; /* CRÍTICO: el iframe absolute necesita que el padre corte */
+}
+
+/* ==========================================================================
+   RESPONSIVE: Tablets (max 1024px) — Apila vertical
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .main-container {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .left-section {
+    flex: none;
+    width: 100%;
+    padding: 20px 15px;
+    border-right: none;
+    border-bottom: 2px solid #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .right-section {
+    flex: none;
+    width: 100%;
+    /* ===== CLAVE: Altura fija en px para que la cadena height:100% funcione ===== */
+    height: 600px;
+    position: relative;
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE: Celulares (max 768px) — Más compacto
+   ========================================================================== */
+@media (max-width: 768px) {
+  .right-section {
+    height: 500px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE: Celulares Pequeños (max 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  .right-section {
+    height: 450px;
+  }
+}
